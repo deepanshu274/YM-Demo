@@ -110,41 +110,49 @@
     if (!data) return;
     const root = document.documentElement;
 
-    // A. Apply Theme Colors
+    // A. Apply Theme Colors (light theme only; dark mode has its own palette in style.css)
     if (data.theme) {
       const t = data.theme;
-      if (t.cForestDark) root.style.setProperty('--c-forest-green', t.cForestDark);
-      if (t.cKombuGreen) root.style.setProperty('--c-kombu-green', t.cKombuGreen);
-      if (t.cLeafGreen) root.style.setProperty('--c-leaf-green', t.cLeafGreen);
-      if (t.cSageGreen) root.style.setProperty('--c-sage-green', t.cSageGreen);
+      const vars = {};
+      if (t.cForestDark) vars['--c-forest-green'] = t.cForestDark;
+      if (t.cKombuGreen) vars['--c-kombu-green'] = t.cKombuGreen;
+      if (t.cLeafGreen) vars['--c-leaf-green'] = t.cLeafGreen;
+      if (t.cSageGreen) vars['--c-sage-green'] = t.cSageGreen;
       if (t.cLemonCream) {
-        root.style.setProperty('--c-lemon-cream', t.cLemonCream);
-        root.style.setProperty('--c-lemon-pastel', t.cLemonCream);
+        vars['--c-lemon-cream'] = t.cLemonCream;
+        vars['--c-lemon-pastel'] = t.cLemonCream;
       }
-      if (t.cGoldGlow) root.style.setProperty('--c-gold-glow', t.cGoldGlow);
+      if (t.cGoldGlow) vars['--c-gold-glow'] = t.cGoldGlow;
       if (t.bgDark) {
         let bg = t.bgDark.trim();
         const lower = bg.toLowerCase();
         if (lower.startsWith('#0') || lower.startsWith('#1') || lower.startsWith('#2') || lower.startsWith('#3')) {
           bg = '#FBF9F4';
         }
-        root.style.setProperty('--bg-base', bg);
-        root.style.setProperty('--bg-primary', bg);
-        document.documentElement.style.backgroundColor = bg;
-        if (document.body) document.body.style.backgroundColor = bg;
+        vars['--bg-base'] = bg;
+        vars['--bg-primary'] = bg;
       }
       if (t.bgSurface) {
-        root.style.setProperty('--bg-surface', t.bgSurface);
-        root.style.setProperty('--bg-tertiary', t.bgSurface);
+        vars['--bg-surface'] = t.bgSurface;
+        vars['--bg-tertiary'] = t.bgSurface;
       }
-      if (t.bgCard) root.style.setProperty('--bg-card', t.bgCard);
-      if (t.gridDotColor) root.style.setProperty('--grid-dot-color', t.gridDotColor);
-      if (t.gridLineColor) root.style.setProperty('--grid-line-color', t.gridLineColor);
-      if (t.gridSpotlightDot) root.style.setProperty('--grid-spotlight-dot', t.gridSpotlightDot);
-      if (t.gridSpotlightLine) root.style.setProperty('--grid-spotlight-line', t.gridSpotlightLine);
-      if (t.gridOpacity !== undefined) root.style.setProperty('--grid-opacity', t.gridOpacity);
-      if (t.textPrimary) root.style.setProperty('--text-primary', t.textPrimary);
-      if (t.textSecondary) root.style.setProperty('--text-secondary', t.textSecondary);
+      if (t.bgCard) vars['--bg-card'] = t.bgCard;
+      if (t.gridDotColor) vars['--grid-dot-color'] = t.gridDotColor;
+      if (t.gridLineColor) vars['--grid-line-color'] = t.gridLineColor;
+      if (t.gridSpotlightDot) vars['--grid-spotlight-dot'] = t.gridSpotlightDot;
+      if (t.gridSpotlightLine) vars['--grid-spotlight-line'] = t.gridSpotlightLine;
+      if (t.gridOpacity !== undefined) vars['--grid-opacity'] = t.gridOpacity;
+      if (t.textPrimary) vars['--text-primary'] = t.textPrimary;
+      if (t.textSecondary) vars['--text-secondary'] = t.textSecondary;
+
+      let themeStyle = document.getElementById('ym-cms-theme');
+      if (!themeStyle) {
+        themeStyle = document.createElement('style');
+        themeStyle.id = 'ym-cms-theme';
+        document.head.appendChild(themeStyle);
+      }
+      const css = Object.keys(vars).map(name => `${name}: ${vars[name]};`).join(' ');
+      themeStyle.textContent = `html[data-theme="light"] { ${css} }`;
     }
 
     // B. Apply Brand & Header
@@ -573,16 +581,16 @@
       careersGrid.innerHTML = data.careers
         .map(
           (job) => `
-          <div class="spotlight-card tilt-card career-job-card" style="background: #FFFFFF; border: 1px solid rgba(19, 42, 19, 0.12); border-radius: 16px; padding: 32px; box-shadow: 0 4px 20px rgba(19, 42, 19, 0.06); display: flex; flex-direction: column; justify-content: space-between;">
+          <div class="spotlight-card tilt-card career-job-card" style="background: var(--fill-surface); border: 1px solid rgba(var(--line-deep), 0.12); border-radius: 16px; padding: 32px; box-shadow: 0 4px 20px rgba(var(--shade-deep), 0.06); display: flex; flex-direction: column; justify-content: space-between;">
             <div>
               <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px;">
-                <span style="font-size: 0.75rem; font-weight: 700; background: rgba(49, 87, 44, 0.08); color: #1E3F1D; border: 1px solid rgba(49, 87, 44, 0.22); padding: 5px 12px; border-radius: 9999px; letter-spacing: 0.04em;">${job.department || 'Advisory'}</span>
-                <span style="font-size: 0.82rem; color: #31572C; font-weight: 700; background: rgba(49, 87, 44, 0.05); padding: 4px 10px; border-radius: 9999px;">${job.type || 'Full-Time'}</span>
+                <span style="font-size: 0.75rem; font-weight: 700; background: rgba(var(--tint-forest), 0.08); color: var(--ink-fern); border: 1px solid rgba(var(--line-forest), 0.22); padding: 5px 12px; border-radius: 9999px; letter-spacing: 0.04em;">${job.department || 'Advisory'}</span>
+                <span style="font-size: 0.82rem; color: var(--ink-accent); font-weight: 700; background: rgba(var(--tint-forest), 0.05); padding: 4px 10px; border-radius: 9999px;">${job.type || 'Full-Time'}</span>
               </div>
-              <h3 style="font-size: 1.35rem; font-weight: 800; color: #132A13; margin-bottom: 8px; line-height: 1.25;">${job.title}</h3>
-              <p style="font-size: 0.88rem; color: #4B634A; margin-bottom: 14px; font-weight: 600; line-height: 1.5;">${job.location || 'Remote / Hybrid'} • ${job.experience || '3+ Years'}</p>
-              <p style="color: #243823; font-size: 0.95rem; line-height: 1.68; font-weight: 450; margin-bottom: 18px;">${job.description}</p>
-              ${job.perks ? `<div style="font-size: 0.88rem; font-weight: 600; color: #1A3817; background: #F4EEDF; border: 1px solid rgba(180, 140, 40, 0.35); padding: 10px 14px; border-radius: 10px; margin-bottom: 22px; line-height: 1.55;">✦ ${job.perks}</div>` : ''}
+              <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--ink); margin-bottom: 8px; line-height: 1.25;">${job.title}</h3>
+              <p style="font-size: 0.88rem; color: var(--ink-meta); margin-bottom: 14px; font-weight: 600; line-height: 1.5;">${job.location || 'Remote / Hybrid'} • ${job.experience || '3+ Years'}</p>
+              <p style="color: var(--ink-body); font-size: 0.95rem; line-height: 1.68; font-weight: 450; margin-bottom: 18px;">${job.description}</p>
+              ${job.perks ? `<div style="font-size: 0.88rem; font-weight: 600; color: var(--ink-moss); background: var(--fill-perk); border: 1px solid rgba(180, 140, 40, 0.35); padding: 10px 14px; border-radius: 10px; margin-bottom: 22px; line-height: 1.55;">✦ ${job.perks}</div>` : ''}
             </div>
             <a href="contact.html?role=${encodeURIComponent(job.title)}" class="btn-cta" style="text-align: center; font-size: 0.92rem; font-weight: 700; padding: 12px 20px; width: 100%;">Apply for Role &rarr;</a>
           </div>
@@ -604,12 +612,12 @@
         valuesGrid.innerHTML = ab.fiduciaryPrinciples
           .map(
             (p) => `
-            <div style="background: #FFFFFF; border: 1px solid rgba(19, 42, 19, 0.12); border-radius: var(--radius-lg); padding: 32px; box-shadow: 0 4px 18px rgba(19, 42, 19, 0.06); transition: var(--transition);">
+            <div style="background: var(--fill-surface); border: 1px solid rgba(var(--line-deep), 0.12); border-radius: var(--radius-lg); padding: 32px; box-shadow: 0 4px 18px rgba(var(--shade-deep), 0.06); transition: var(--transition);">
               <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
                 <div style="width: 10px; height: 10px; border-radius: 9999px; background: var(--c-leaf-green);"></div>
-                <h3 style="font-size: 1.35rem; font-weight: 700; color: #132A13;">${p.title}</h3>
+                <h3 style="font-size: 1.35rem; font-weight: 700; color: var(--ink);">${p.title}</h3>
               </div>
-              <p style="color: #243823; font-size: 0.95rem; font-weight: 500; line-height: 1.68; margin: 0;">${p.description}</p>
+              <p style="color: var(--ink-body); font-size: 0.95rem; font-weight: 500; line-height: 1.68; margin: 0;">${p.description}</p>
             </div>
           `
           )
@@ -645,7 +653,7 @@
         const sectionsContainer = document.querySelector('.legal-content-body, .terms-sections');
         if (sectionsContainer && tos.sections) {
           const introHtml = tos.intro
-            ? `<div class="legal-intro-lead" style="font-size: 1.12rem; font-weight: 600; color: #132A13; line-height: 1.75; padding-bottom: 24px; margin-bottom: 32px; border-bottom: 1px solid rgba(49, 87, 44, 0.14);">${tos.intro}</div>`
+            ? `<div class="legal-intro-lead" style="font-size: 1.12rem; font-weight: 600; color: var(--ink); line-height: 1.75; padding-bottom: 24px; margin-bottom: 32px; border-bottom: 1px solid rgba(var(--line-forest), 0.14);">${tos.intro}</div>`
             : '';
           sectionsContainer.innerHTML =
             introHtml +
@@ -653,8 +661,8 @@
               .map(
                 (sec) => `
               <div class="legal-clause-block" style="margin-bottom: 36px;">
-                <h3 style="font-size: 1.45rem; color: #132A13 !important; margin-bottom: 12px; font-weight: 800; line-height: 1.3;">${sec.heading}</h3>
-                <p style="color: #243823 !important; line-height: 1.8; font-size: 1.02rem; font-weight: 450; margin: 0;">${sec.body}</p>
+                <h3 style="font-size: 1.45rem; color: var(--ink) !important; margin-bottom: 12px; font-weight: 800; line-height: 1.3;">${sec.heading}</h3>
+                <p style="color: var(--ink-body) !important; line-height: 1.8; font-size: 1.02rem; font-weight: 450; margin: 0;">${sec.body}</p>
               </div>
             `
               )
@@ -669,7 +677,7 @@
         const sectionsContainer = document.querySelector('.legal-content-body, .privacy-sections');
         if (sectionsContainer && priv.sections) {
           const introHtml = priv.intro
-            ? `<div class="legal-intro-lead" style="font-size: 1.12rem; font-weight: 600; color: #132A13; line-height: 1.75; padding-bottom: 24px; margin-bottom: 32px; border-bottom: 1px solid rgba(49, 87, 44, 0.14);">${priv.intro}</div>`
+            ? `<div class="legal-intro-lead" style="font-size: 1.12rem; font-weight: 600; color: var(--ink); line-height: 1.75; padding-bottom: 24px; margin-bottom: 32px; border-bottom: 1px solid rgba(var(--line-forest), 0.14);">${priv.intro}</div>`
             : '';
           sectionsContainer.innerHTML =
             introHtml +
@@ -677,8 +685,8 @@
               .map(
                 (sec) => `
               <div class="legal-clause-block" style="margin-bottom: 36px;">
-                <h3 style="font-size: 1.45rem; color: #132A13 !important; margin-bottom: 12px; font-weight: 800; line-height: 1.3;">${sec.heading}</h3>
-                <p style="color: #243823 !important; line-height: 1.8; font-size: 1.02rem; font-weight: 450; margin: 0;">${sec.body}</p>
+                <h3 style="font-size: 1.45rem; color: var(--ink) !important; margin-bottom: 12px; font-weight: 800; line-height: 1.3;">${sec.heading}</h3>
+                <p style="color: var(--ink-body) !important; line-height: 1.8; font-size: 1.02rem; font-weight: 450; margin: 0;">${sec.body}</p>
               </div>
             `
               )
@@ -693,7 +701,7 @@
         const sectionsContainer = document.querySelector('.legal-content-body, .cookie-sections');
         if (sectionsContainer && cook.sections) {
           const introHtml = cook.intro
-            ? `<div class="legal-intro-lead" style="font-size: 1.12rem; font-weight: 600; color: #132A13; line-height: 1.75; padding-bottom: 24px; margin-bottom: 32px; border-bottom: 1px solid rgba(49, 87, 44, 0.14);">${cook.intro}</div>`
+            ? `<div class="legal-intro-lead" style="font-size: 1.12rem; font-weight: 600; color: var(--ink); line-height: 1.75; padding-bottom: 24px; margin-bottom: 32px; border-bottom: 1px solid rgba(var(--line-forest), 0.14);">${cook.intro}</div>`
             : '';
           sectionsContainer.innerHTML =
             introHtml +
@@ -701,8 +709,8 @@
               .map(
                 (sec) => `
               <div class="legal-clause-block" style="margin-bottom: 36px;">
-                <h3 style="font-size: 1.45rem; color: #132A13 !important; margin-bottom: 12px; font-weight: 800; line-height: 1.3;">${sec.heading}</h3>
-                <p style="color: #243823 !important; line-height: 1.8; font-size: 1.02rem; font-weight: 450; margin: 0;">${sec.body}</p>
+                <h3 style="font-size: 1.45rem; color: var(--ink) !important; margin-bottom: 12px; font-weight: 800; line-height: 1.3;">${sec.heading}</h3>
+                <p style="color: var(--ink-body) !important; line-height: 1.8; font-size: 1.02rem; font-weight: 450; margin: 0;">${sec.body}</p>
               </div>
             `
               )

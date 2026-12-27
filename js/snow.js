@@ -16,8 +16,11 @@
   };
 
   // The page is ivory, so pure white snow would be invisible: use frosty tints.
-  const FROST = ['#8FB3C4', '#A3C1CE', '#9DB8AE'];
-  const GOLD = '#C8962E';
+  const LIGHT_FROST = ['#8FB3C4', '#A3C1CE', '#9DB8AE'];
+  const LIGHT_GOLD = '#C8962E';
+  // In dark mode the snow can be near white.
+  const DARK_FROST = ['#E6F0F5', '#D3E4EC', '#DDEBE2'];
+  const DARK_GOLD = '#E3BC66';
   const SPRITE_SIZE = 64;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -78,19 +81,26 @@
     });
   }
 
-  const softSprites = FROST.map(createSoftFlake);
-  const crystalSprites = FROST.map(createCrystal);
-  const goldSprite = createCrystal(GOLD);
+  function createSprites(frost, gold) {
+    return {
+      soft: frost.map(createSoftFlake),
+      crystal: frost.map(createCrystal),
+      gold: [createCrystal(gold)]
+    };
+  }
+
+  const lightSprites = createSprites(LIGHT_FROST, LIGHT_GOLD);
+  const darkSprites = createSprites(DARK_FROST, DARK_GOLD);
 
   const random = (min, max) => min + Math.random() * (max - min);
-  const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
   function createFlake() {
     const isCrystal = Math.random() < SETTINGS.crystalShare;
     const isGold = isCrystal && Math.random() < SETTINGS.goldShare;
     const depth = Math.random(); // 0 = far (small, slow, faint), 1 = near
     return {
-      sprite: isGold ? goldSprite : pick(isCrystal ? crystalSprites : softSprites),
+      kind: isGold ? 'gold' : isCrystal ? 'crystal' : 'soft',
+      tint: Math.floor(Math.random() * LIGHT_FROST.length),
       size: isCrystal ? 11 + depth * 13 : 4 + depth * 7,
       alpha: 0.4 + depth * 0.4,
       x: Math.random() * width,
@@ -143,13 +153,16 @@
   }
 
   function draw() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const sprites = isDark ? darkSprites : lightSprites;
     ctx.clearRect(0, 0, width, height);
     flakes.forEach((f) => {
       ctx.save();
       ctx.globalAlpha = f.alpha;
       ctx.translate(f.x + Math.sin(f.phase) * f.sway, f.y);
       ctx.rotate(f.angle);
-      ctx.drawImage(f.sprite, -f.size / 2, -f.size / 2, f.size, f.size);
+      const shades = sprites[f.kind];
+      ctx.drawImage(shades[f.tint % shades.length], -f.size / 2, -f.size / 2, f.size, f.size);
       ctx.restore();
     });
   }
@@ -176,5 +189,6 @@
 
   window.addEventListener('resize', resize, { passive: true });
   document.addEventListener('visibilitychange', syncAnimation);
+  document.addEventListener('ym:themechange', draw); // repaint still snow (reduced motion)
   if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', syncAnimation);
 })();

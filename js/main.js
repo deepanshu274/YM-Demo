@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   1. Theme Management (Luxury Warm Ivory Light Theme)
+   1. Saved Theme Cleanup (js/theme.js switches between light and dark)
    ========================================================================== */
 function initTheme() {
   try {
@@ -46,9 +46,6 @@ function initTheme() {
   } catch (e) {
     /* ignore storage access restrictions */
   }
-  document.documentElement.setAttribute('data-theme', 'light');
-  document.documentElement.style.backgroundColor = '#FBF9F4';
-  if (document.body) document.body.style.backgroundColor = '#FBF9F4';
 }
 
 /* ==========================================================================
@@ -516,7 +513,7 @@ window.showServiceModal = function(title, category, fullDesc, features) {
       <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px;">
         ${features.map(f => `
           <li style="display: flex; align-items: center; gap: 10px; font-weight: 500;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--c-leaf-green); flex-shrink: 0;"><path d="M20 6L9 17l-5-5"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--ink-c-leaf); flex-shrink: 0;"><path d="M20 6L9 17l-5-5"/></svg>
             <span>${f}</span>
           </li>
         `).join('')}
@@ -539,7 +536,7 @@ window.showTeamModal = function(name, role, credentials, bio, specialties) {
         </div>
       </div>
       <h2 style="font-size: 1.8rem; margin-bottom: 4px;">${name}</h2>
-      <p style="font-size: 0.95rem; font-weight: 700; color: var(--c-forest-green); margin-bottom: 4px;">${role}</p>
+      <p style="font-size: 0.95rem; font-weight: 700; color: var(--ink-c-forest); margin-bottom: 4px;">${role}</p>
       ${credentials ? `<p style="font-size: 0.82rem; color: var(--text-muted);">${credentials}</p>` : ''}
     </div>
     <div style="margin-bottom: 24px;">
@@ -806,7 +803,7 @@ function initScrollColorTemperature() {
   }
 
   // Distinct, discernible luxury daylight phases along vertical scroll
-  const stages = [
+  const lightStages = [
     {
       stop: 0.0,
       bg: '#FBF9F4', // Fresh Morning Alabaster (Hero)
@@ -833,14 +830,21 @@ function initScrollColorTemperature() {
     }
   ];
 
+  // The same arc at night: subtle steps of deep forest green
+  const darkStages = [
+    { bg: '#0F1710', glow: 'rgba(144, 169, 85, 0.07)', lens: 'rgba(163, 196, 111, 0.09)' },
+    { bg: '#121B13', glow: 'rgba(217, 174, 82, 0.06)', lens: 'rgba(217, 174, 82, 0.08)' },
+    { bg: '#111A15', glow: 'rgba(144, 169, 85, 0.07)', lens: 'rgba(144, 169, 85, 0.09)' },
+    { bg: '#0D150E', glow: 'rgba(79, 119, 45, 0.09)', lens: 'rgba(163, 196, 111, 0.08)' }
+  ];
+
   let ticking = false;
 
   function updateDaylightArc() {
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    if (docHeight <= 0) return;
+    const scrollFraction = docHeight > 0 ? Math.min(Math.max(window.scrollY / docHeight, 0), 1) : 0;
 
-    const scrollFraction = Math.min(Math.max(window.scrollY / docHeight, 0), 1);
-
+    const stages = root.getAttribute('data-theme') === 'dark' ? darkStages : lightStages;
     let activeStage = stages[0];
     if (scrollFraction <= 0.20) {
       activeStage = stages[0];
@@ -870,6 +874,7 @@ function initScrollColorTemperature() {
     }
   }, { passive: true });
 
+  document.addEventListener('ym:themechange', updateDaylightArc);
   updateDaylightArc();
 }
 
