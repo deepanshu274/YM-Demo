@@ -1,0 +1,225 @@
+/* ==========================================================================
+   Opening Logo Animation (home page) - used by js/intro.js
+   ========================================================================== */
+.intro-overlay {
+  --intro-y-light: #24503A;
+  --intro-y-deep: #132A1A;
+  --intro-y-side: #4C7A5C;
+  --intro-m-light: #7FA050;
+  --intro-m-deep: #62803C;
+  --intro-m-side: #3F5A22;
+  --intro-word: #15321F;
+  --intro-tagline: #5B7B3B;
+  --intro-glow: rgba(144, 169, 85, 0.17);
+
+  /* Logo width; every distance below is a share of it */
+  --w: min(540px, 80vw, 90vh);
+
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .intro-overlay {
+  --intro-y-light: #FFFFFF;
+  --intro-y-deep: #DDE6D4;
+  --intro-y-side: #7F927A;
+  --intro-m-light: #B9DA83;
+  --intro-m-deep: #94B85F;
+  --intro-m-side: #54713A;
+  --intro-word: #EBF1E3;
+  --intro-tagline: #A3C46F;
+  --intro-glow: rgba(120, 160, 80, 0.20);
+}
+
+.intro-curtain {
+  position: absolute;
+  inset: 0;
+  background: var(--fill-canvas);
+}
+
+.intro-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--w) * 3);
+  height: calc(var(--w) * 3);
+  margin: calc(var(--w) * -1.5) 0 0 calc(var(--w) * -1.5);
+  background: radial-gradient(closest-side, var(--intro-glow), transparent);
+  animation: intro-glow 2.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro-dock {
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 381 / 222;
+  will-change: transform;
+}
+
+.intro-scene {
+  position: absolute;
+  inset: 0;
+  perspective: calc(var(--w) * 2.2);
+  /* Fade here, not on the rig: opacity there would flatten the 3D */
+  animation: intro-fade 0.25s ease both;
+}
+
+.intro-rig,
+.intro-piece {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.intro-rig {
+  inset: 0;
+  /* turn around the middle of the mark */
+  transform-origin: 49% 30%;
+  animation: intro-zoom 2.2s both;
+}
+
+.intro-piece svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.intro-piece-y {
+  --face-light: var(--intro-y-light);
+  --face-deep: var(--intro-y-deep);
+  --side: var(--intro-y-side);
+  animation: intro-piece-y 1.35s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+
+.intro-piece-m {
+  --face-light: var(--intro-m-light);
+  --face-deep: var(--intro-m-deep);
+  --side: var(--intro-m-side);
+  animation: intro-piece-m 1.35s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+
+.intro-side {
+  fill: var(--side);
+  transform: translateZ(calc(var(--i) * var(--w) * -0.0044));
+  transition: opacity 0.35s ease;
+}
+
+.intro-face-light { stop-color: var(--face-light); }
+.intro-face-deep { stop-color: var(--face-deep); }
+
+.intro-shine {
+  animation: intro-shine 0.95s 1.75s cubic-bezier(0.4, 0, 0.3, 1) both;
+}
+
+.intro-letter,
+.intro-tagline {
+  position: absolute;
+  overflow: visible;
+}
+
+.intro-letter {
+  fill: var(--intro-word);
+  animation: intro-letter 0.7s calc(1.4s + var(--n) * 0.045s) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro-tagline {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--intro-tagline);
+  animation: intro-tagline 0.7s 1.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* The solid sides fold away while the logo flies to the header */
+.intro-overlay.is-docking .intro-side { opacity: 0; }
+
+/* A logo set in the content editor replaces the 3D artwork */
+.intro-custom-logo { display: none; }
+
+.intro-custom-logo:not([src$="assets/Logo.png"]) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: intro-zoom 2.2s both;
+}
+
+.intro-custom-logo:not([src$="assets/Logo.png"]) ~ .intro-rig { visibility: hidden; }
+
+/* The header waits for the logo to land, then fades in around it */
+.intro-playing #brand-home-link > *,
+.intro-playing .site-header .nav-links,
+.intro-playing .site-header .nav-actions {
+  opacity: 0;
+}
+
+.intro-playing.intro-revealing #brand-home-link > .brand-text,
+.intro-playing.intro-revealing .site-header .nav-links,
+.intro-playing.intro-revealing .site-header .nav-actions {
+  opacity: 1;
+  transition: opacity 0.7s ease 0.15s;
+}
+
+/* Far away and turned aside, then right up close, then back to rest */
+@keyframes intro-zoom {
+  0% {
+    transform: translate3d(0, calc(var(--w) * 0.1), calc(var(--w) * -9)) rotateX(30deg) rotateY(-130deg);
+    animation-timing-function: cubic-bezier(0.3, 0.55, 0.35, 1);
+  }
+  58% {
+    transform: translate3d(0, calc(var(--w) * 0.1), calc(var(--w) * 0.8)) rotateX(14deg) rotateY(-36deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+  }
+}
+
+@keyframes intro-piece-y {
+  from { transform: translate3d(calc(var(--w) * -0.55), calc(var(--w) * -0.12), calc(var(--w) * 0.6)) rotateY(70deg); }
+  to { transform: none; }
+}
+
+@keyframes intro-piece-m {
+  from { transform: translate3d(calc(var(--w) * 0.55), calc(var(--w) * 0.12), calc(var(--w) * -0.6)) rotateY(-70deg); }
+  to { transform: none; }
+}
+
+@keyframes intro-shine {
+  from { transform: translateX(0); }
+  to { transform: translateX(270px); }
+}
+
+@keyframes intro-letter {
+  from { opacity: 0; transform: translate3d(0, 60%, calc(var(--w) * -0.5)) rotateX(-80deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes intro-tagline {
+  from { opacity: 0; transform: translateZ(calc(var(--w) * -0.35)); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes intro-glow {
+  from { opacity: 0; transform: scale(0.2); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes intro-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay * { animation: none !important; }
+  .intro-overlay .intro-side,
+  .intro-overlay .intro-shine { display: none; }
+  .intro-overlay .intro-dock,
+  .intro-overlay .intro-tagline { animation: intro-fade 0.6s ease both !important; }
+}
