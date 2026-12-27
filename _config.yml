@@ -1,0 +1,19 @@
+# Files that stay in the repository but are not published to youngmark.net.
+# Used by both GitHub Pages' own build and .github/workflows/deploy.yml.
+exclude:
+  # Content editor: run it locally (python -m http.server, then /admin.html)
+  - admin.html
+  - css/admin.css
+  - js/admin.js
+  # Leftover work files
+  - scratch
+  - Leafy Green Garden.pdf
+  - /Logo.png
+  - assets/Logo-original.png
+  - assets/Logo-transparent.png
+  - assets/ultravibe-20-dark.png
+  - assets/ultravibe-20-full.png
+  - assets/ultravibe-20-light.png
+  - assets/ultravibe-20-light.webp
+  - assets/ultravibe-20-preview.png
+  - assets/ultravibe-20.jpg
