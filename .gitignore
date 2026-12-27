@@ -12,3 +12,4 @@ skills/
 .env
 .env.*
 !.env.example
+_site/

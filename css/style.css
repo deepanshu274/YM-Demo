@@ -5743,3 +5743,104 @@ main,
     font-size: 1.25rem !important;
   }
 }
+
+/* ==========================================================================
+   Phone Layout: tighter spacing, no clipped cards, compact footer
+   ========================================================================== */
+@media (max-width: 768px) {
+  .how-we-help-section,
+  .services-section,
+  .expertise-section,
+  .industries-section,
+  .tech-solar-section,
+  .team-section,
+  .faq-section,
+  .cta-banner-section {
+    padding-top: 52px !important;
+    padding-bottom: 52px !important;
+  }
+
+  .tech-solar-section .section-header {
+    margin-bottom: 24px !important;
+  }
+
+  /* One frame instead of three nested ones */
+  .how-we-help-section .help-showcase-container {
+    padding: 16px 0 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Let the status pill drop below its label instead of being cut off */
+  .visual-card-inner {
+    padding: 18px !important;
+  }
+
+  .visual-card-inner > div:first-child {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .visual-pill {
+    white-space: nowrap;
+  }
+
+  /* Show all four figures at once */
+  .stats-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  .stats-grid .stat-box {
+    max-width: none !important;
+    padding: 20px 10px !important;
+  }
+
+  .service-card {
+    min-height: 340px;
+  }
+
+  .industry-tags-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .industry-tags-grid .industry-feature-tag {
+    font-size: 0.8rem;
+    padding: 10px;
+  }
+
+  .custom-industry-box .btn-cta {
+    display: block;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .site-footer .footer-top-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px;
+  }
+
+  .site-footer .footer-brand-col,
+  .site-footer .footer-top-grid > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.form-status {
+  margin-top: 14px;
+  color: #9B1C1C;
+  font-weight: 600;
+  text-align: center;
+}
+
+.form-status:empty {
+  display: none;
+}

@@ -563,26 +563,26 @@ window.openJobModal = function(jobTitle, department) {
   const html = `
     <h2 style="font-size: 1.8rem; margin-bottom: 8px;">Apply for Role</h2>
     <p style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 24px;">Position: <strong>${jobTitle}</strong> (${department})</p>
-    <form id="job-apply-form" onsubmit="handleJobSubmit(event)">
+    <form id="job-apply-form" data-subject="Job application: ${jobTitle}" onsubmit="handleJobSubmit(event)">
       <div class="form-group">
         <label class="form-label">Full Name *</label>
-        <input type="text" class="form-input" required placeholder="John Doe">
+        <input type="text" class="form-input" name="Name" autocomplete="name" required placeholder="John Doe">
       </div>
       <div class="form-group">
         <label class="form-label">Email Address *</label>
-        <input type="email" class="form-input" required placeholder="john@example.com">
+        <input type="email" class="form-input" name="email" autocomplete="email" required placeholder="john@example.com">
       </div>
       <div class="form-group">
         <label class="form-label">Phone Number *</label>
-        <input type="tel" class="form-input" required placeholder="+1 (555) 000-0000">
+        <input type="tel" class="form-input" name="Phone" autocomplete="tel" required placeholder="+1 (555) 000-0000">
       </div>
       <div class="form-group">
         <label class="form-label">LinkedIn or Portfolio URL</label>
-        <input type="url" class="form-input" placeholder="https://linkedin.com/in/username">
+        <input type="url" class="form-input" name="LinkedIn or portfolio" placeholder="https://linkedin.com/in/username">
       </div>
       <div class="form-group">
         <label class="form-label">Brief Introduction & Why YoungMark</label>
-        <textarea class="form-textarea" rows="3" placeholder="Tell us what excites you about this opportunity..."></textarea>
+        <textarea class="form-textarea" name="Introduction" rows="3" placeholder="Tell us what excites you about this opportunity..."></textarea>
       </div>
       <button type="submit" class="btn-cta" style="width: 100%; padding: 14px;">Submit Application</button>
     </form>
@@ -592,34 +592,60 @@ window.openJobModal = function(jobTitle, department) {
 
 window.handleJobSubmit = function(e) {
   e.preventDefault();
-  closeModal();
-  showToast('Application submitted successfully! Our recruiting team will review your profile.');
+  sendForm(e.target, 'Application submitted successfully! Our recruiting team will review your profile.', closeModal);
 };
 
 /* ==========================================================================
    9. Forms & Toasts
    ========================================================================== */
+const FORM_INBOX = 'deepanshu@youngmark.net';
+
+// Emails a form's fields to FORM_INBOX through FormSubmit. Success is only shown
+// once the service confirms it; otherwise the visitor keeps what they typed.
+async function sendForm(form, successMessage, onSuccess) {
+  const btn = form.querySelector('button[type="submit"]');
+  if (btn.disabled) return;
+  const originalText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+
+  let status = form.querySelector('.form-status');
+  if (!status) {
+    status = document.createElement('p');
+    status.className = 'form-status';
+    status.setAttribute('role', 'alert');
+    form.appendChild(status);
+  }
+  status.textContent = '';
+
+  try {
+    const fields = Object.fromEntries(new FormData(form));
+    const res = await fetch(`https://formsubmit.co/ajax/${FORM_INBOX}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ ...fields, _subject: form.dataset.subject, _template: 'table' })
+    });
+    const result = await res.json();
+    if (!res.ok || String(result.success) !== 'true') throw new Error(result.message || `HTTP ${res.status}`);
+
+    form.reset();
+    if (onSuccess) onSuccess();
+    showToast(successMessage);
+  } catch (err) {
+    console.warn('Form was not sent:', err);
+    status.textContent = `Sorry, this could not be sent. Please email us at ${FORM_INBOX}.`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = originalText;
+  }
+}
+
 function initContactForms() {
   const forms = document.querySelectorAll('form[data-ajax-form]');
   forms.forEach(form => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const btn = form.querySelector('button[type="submit"]');
-      const originalText = btn ? btn.textContent : '';
-
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = 'Submitting...';
-      }
-
-      setTimeout(() => {
-        form.reset();
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = originalText;
-        }
-        showToast('Thank you! Your inquiry has been dispatched to our advisory partners.');
-      }, 700);
+      sendForm(form, 'Thank you! Your inquiry has been sent to our advisory partners.');
     });
   });
 
@@ -806,6 +832,8 @@ function initScrollColorTemperature() {
       lens: 'rgba(49, 87, 44, 0.11)'
     }
   ];
+
+  let ticking = false;
 
   function updateDaylightArc() {
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
