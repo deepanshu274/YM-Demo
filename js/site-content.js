@@ -436,52 +436,6 @@
       }
     }
 
-    // I. Leadership & Team Overview
-    if (data.teamSection) {
-      setText('.team-section .section-tag', data.teamSection.sectionTag);
-      setText('.team-section .section-title', data.teamSection.sectionTitle);
-      setText('.team-section .section-subtitle', data.teamSection.sectionSubtitle);
-      const rosterBtn = document.querySelector('.team-section .btn-cta-secondary');
-      if (rosterBtn) {
-        if (data.teamSection.rosterCta) rosterBtn.textContent = data.teamSection.rosterCta;
-        if (data.teamSection.rosterLink) rosterBtn.href = data.teamSection.rosterLink;
-      }
-    }
-    const teamGrid = document.querySelector('.team-grid');
-    if (teamGrid && data.team && Array.isArray(data.team)) {
-      teamGrid.innerHTML = data.team
-        .map((m) => {
-          const avatarHtml =
-            m.avatar && (m.avatar.startsWith('http') || m.avatar.startsWith('assets/'))
-              ? `<img src="${m.avatar}" alt="${m.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 9999px;">`
-              : `<div style="width: 100%; height: 100%; border-radius: 9999px; background: linear-gradient(135deg, var(--c-dark-green), var(--c-forest-green)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 1.5rem;">${m.name
-                  .split(' ')
-                  .map((n) => n[0])
-                  .slice(0, 2)
-                  .join('')}</div>`;
-
-          const bioEscaped = (m.bio || m.snippet || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
-          const roleEscaped = (m.role || '').replace(/'/g, "\\'");
-          const nameEscaped = (m.name || '').replace(/'/g, "\\'");
-          const competenciesEscaped = JSON.stringify(
-            m.competencies || ['Corporate Financial Strategy', 'Fiduciary Advisory']
-          ).replace(/"/g, '&quot;');
-
-          return `
-            <div class="team-member-card" onclick="showTeamModal('${nameEscaped}', '${roleEscaped}', '${roleEscaped}', '${bioEscaped}', ${competenciesEscaped})">
-              <div class="member-avatar-wrap">
-                ${avatarHtml}
-              </div>
-              <h3 class="member-name">${m.name}</h3>
-              <p class="member-role">${m.role}</p>
-              <p class="member-snippet">${m.snippet || m.bio || ''}</p>
-              <span class="member-view-bio">Read Profile &rarr;</span>
-            </div>
-          `;
-        })
-        .join('');
-    }
-
     // J. FAQs Accordion Dynamic Re-render & Bind
     if (data.faqSection) {
       setText('.faq-section .section-tag', data.faqSection.sectionTag);
@@ -779,7 +733,6 @@
       { selector: '.process-stat-banner', tab: 'hero', field: 'process-accuracy-stat-text', label: '✏️ Edit Accuracy Stat Banner' },
       { selector: '.industries-section', tab: 'industries', field: 'industries-section-title', label: '✏️ Edit Whom We Serve / Industries' },
       { selector: '.tech-solar-section', tab: 'platforms', field: 'platforms-section-title', label: '✏️ Edit Financial Platforms' },
-      { selector: '.team-section', tab: 'team', field: 'team-list-container', label: '✏️ Edit Leadership Roster' },
       { selector: '.faq-section', tab: 'faqs', field: 'faqs-list-container', label: '✏️ Edit FAQ Accordion' },
       { selector: '.cta-banner-section', tab: 'cta', field: 'cta-banner-title', label: '✏️ Edit Call to Action Banner' },
       { selector: '.site-footer', tab: 'footer', field: 'footer-copyright', label: '✏️ Edit Footer Details' },

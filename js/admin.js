@@ -213,7 +213,6 @@
     populateServicesForm();
     populateIndustriesForm();
     populatePlatformsForm();
-    populateTeamForm();
     populateCareersForm();
     populateAboutForm();
     populateFaqsForm();
@@ -677,88 +676,6 @@
 
       container.appendChild(box);
     });
-  }
-
-  // F. Team & Leadership Form
-  function populateTeamForm() {
-    const container = document.getElementById('team-list-container');
-    if (!container) return;
-    container.innerHTML = '';
-
-    (siteData.team || []).forEach((member, index) => {
-      const box = document.createElement('div');
-      box.className = 'card-item-box';
-      box.innerHTML = `
-        <div class="card-item-header">
-          <span class="card-item-title">${member.name} (${member.role})</span>
-          <div class="card-item-actions">
-            <button class="btn-icon-danger btn-delete-team" title="Delete Member">&times;</button>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">Full Name</label>
-            <input type="text" class="form-input t-name" value="${member.name}">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Designation / Role</label>
-            <input type="text" class="form-input t-role" value="${member.role}">
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Profile Image URL</label>
-          <input type="text" class="form-input t-avatar" value="${member.avatar}">
-        </div>
-        <div class="form-group" style="margin-bottom: 0;">
-          <label class="form-label">Executive Biography</label>
-          <textarea class="form-textarea t-bio">${member.bio}</textarea>
-        </div>
-      `;
-
-      box.querySelector('.t-name').addEventListener('input', (e) => {
-        member.name = e.target.value;
-        broadcastPreviewUpdate();
-      });
-      box.querySelector('.t-role').addEventListener('input', (e) => {
-        member.role = e.target.value;
-        broadcastPreviewUpdate();
-      });
-      box.querySelector('.t-avatar').addEventListener('input', (e) => {
-        member.avatar = e.target.value;
-        broadcastPreviewUpdate();
-      });
-      box.querySelector('.t-bio').addEventListener('input', (e) => {
-        member.bio = e.target.value;
-        broadcastPreviewUpdate();
-      });
-
-      box.querySelector('.btn-delete-team').addEventListener('click', () => {
-        if (confirm(`Delete team member "${member.name}"?`)) {
-          siteData.team.splice(index, 1);
-          populateTeamForm();
-          broadcastPreviewUpdate();
-        }
-      });
-
-      container.appendChild(box);
-    });
-
-    const addBtn = document.getElementById('btn-add-team');
-    if (addBtn && !addBtn.dataset.bound) {
-      addBtn.dataset.bound = 'true';
-      addBtn.addEventListener('click', () => {
-        siteData.team.push({
-          id: 'team-' + Date.now(),
-          name: 'New Advisory Partner',
-          role: 'Senior Financial Director',
-          bio: 'Seasoned Chartered Accountant specializing in corporate financial systems and institutional governance.',
-          avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
-          linkedin: 'https://linkedin.com'
-        });
-        populateTeamForm();
-        broadcastPreviewUpdate();
-      });
-    }
   }
 
   // G. Careers Openings Form
