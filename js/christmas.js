@@ -1,7 +1,8 @@
 /**
  * YoungMark Global Advisory - Christmas Decorations
  *
- * Santa's sleigh and reindeer flying behind the page content.
+ * Santa's sleigh and reindeer fly behind the page content. On each flight a
+ * dwarf sneaks in along the bottom, hooks a gift off the sleigh and runs away.
  *
  * Styles are in css/christmas.css. To remove the effect, delete the
  * christmas.css and christmas.js tags from the pages.
@@ -40,6 +41,13 @@
     </g></g>`;
   }
 
+  // A wrapped present, 40 x 40, centred on (0, 0).
+  const GIFT_MARKUP = `
+    <rect x="-17" y="-9" width="34" height="27" rx="2.5" fill="#3E8FB8"/>
+    <rect x="-20" y="-15" width="40" height="10" rx="2.5" fill="#56A9D1"/>
+    <path d="M0 -15V18" stroke="${GOLD}" stroke-width="6"/>
+    <path d="M0 -15C-5 -27 -18 -25 -14 -18C-12 -15 -5 -15 0 -15C5 -15 12 -15 14 -18C18 -25 5 -27 0 -15Z" fill="none" stroke="${GOLD}" stroke-width="3.5" stroke-linejoin="round"/>`;
+
   const SLEIGH_SVG = `<svg viewBox="0 0 640 200" aria-hidden="true">
     <g fill="${GOLD}">
       <path d="M8 120l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z"/>
@@ -51,7 +59,8 @@
     ${reindeerMarkup(314, 50, false, -0.45)}
     ${reindeerMarkup(414, 34, false, -0.9)}
     ${reindeerMarkup(514, 18, true, -1.35)}
-    <!-- Sack and presents -->
+    <!-- Sack, with the present that gets stolen -->
+    <g class="xmas-sleigh-gift" transform="translate(56 34) rotate(-10)">${GIFT_MARKUP}</g>
     <path d="M34 122C18 96 28 66 52 58C48 52 50 47 56 46L70 48C74 50 73 55 70 58C92 68 98 96 88 122Z" fill="#7C5A34"/>
     <path d="M50 58C56 61 64 61 71 58" stroke="${GOLD}" stroke-width="4" stroke-linecap="round" fill="none"/>
     <!-- Santa -->
@@ -77,6 +86,53 @@
     <path d="M18 172H168C188 172 198 160 194 148C191 141 182 143 184 150" fill="none" stroke="${GOLD}" stroke-width="5.5" stroke-linecap="round"/>
   </svg>`;
 
+  // The dwarf faces right. His feet are at y = 158 and the rod tip at ROD_TIP.
+  const DWARF_BOX = { width: 120, height: 160 };
+  const ROD_TIP = { x: 128, y: 22 };
+  const HELD_GIFT = { x: 101, y: 100 };
+  const DWARF_SVG = `<svg viewBox="0 0 120 160" aria-hidden="true">
+    <path class="xmas-dwarf-stowed" d="M34 126L2 46" stroke="#A9743F" stroke-width="3.5" stroke-linecap="round"/>
+    <g class="xmas-dwarf-leg">
+      <path d="M50 118V146" stroke="#5A4636" stroke-width="13"/>
+      <path d="M43 142H56C66 144 71 150 70 158H43Z" fill="#8A4F2A"/>
+    </g>
+    <g class="xmas-dwarf-leg">
+      <path d="M71 118V146" stroke="#6B5442" stroke-width="13"/>
+      <path d="M64 142H77C87 144 92 150 91 158H64Z" fill="#A5602F"/>
+    </g>
+    <path d="M32 127C27 98 38 78 60 78C82 78 93 98 88 127C70 132 50 132 32 127Z" fill="#5468B4"/>
+    <path d="M31 113C50 119 70 119 89 113V121C70 127 50 127 31 121Z" fill="#4A3020"/>
+    <circle cx="62" cy="64" r="20" fill="#F1C3A0"/>
+    <circle cx="42" cy="65" r="5" fill="#E5AE88"/>
+    <path d="M42 62C36 92 48 112 66 119C82 110 90 88 84 66C80 74 74 73 68 72C58 74 48 72 42 62Z" fill="#DB7A2E"/>
+    <path d="M56 90C58 100 62 106 66 110M70 88C71 97 70 103 69 108" stroke="#B75E1E" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M73 71C66 68 56 71 53 79C61 82 69 79 73 74C77 79 84 80 89 76C86 70 79 68 73 71Z" fill="#EE9345"/>
+    <circle cx="65" cy="58" r="2.4" fill="#22150B"/>
+    <circle cx="79" cy="58" r="2.4" fill="#22150B"/>
+    <path d="M59 51L68 54M85 51L77 54" stroke="#B75E1E" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="74" cy="66" r="6" fill="#E8956F"/>
+    <path d="M38 50C42 30 36 18 18 14C46 0 80 18 87 49C70 42 54 43 38 50Z" fill="#2F9455"/>
+    <path d="M39 50C54 43 70 42 86 49" stroke="#FFFDF8" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <circle cx="18" cy="15" r="7" fill="${GOLD}"/>
+    <g class="xmas-dwarf-fishing">
+      <path d="M92 98L128 22" stroke="#A9743F" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M50 94C64 104 80 102 94 92" stroke="#42549A" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <circle cx="96" cy="90" r="7" fill="#F1C3A0"/>
+    </g>
+    <g class="xmas-dwarf-holding">
+      <g transform="translate(${HELD_GIFT.x} ${HELD_GIFT.y})">${GIFT_MARKUP}</g>
+      <path d="M46 94C56 116 72 120 92 117" stroke="#42549A" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <circle cx="96" cy="117" r="7" fill="#F1C3A0"/>
+    </g>
+  </svg>`;
+
+  function createDwarf() {
+    const dwarf = document.createElement('div');
+    dwarf.className = 'xmas-dwarf';
+    dwarf.innerHTML = DWARF_SVG;
+    return dwarf;
+  }
+
   // The section behind the upper part of the screen, so each flight is visible.
   function findSky() {
     const y = window.innerHeight * 0.35;
@@ -85,6 +141,116 @@
       const rect = s.getBoundingClientRect();
       return rect.top <= y && rect.bottom > y;
     }) || (sections.length ? null : document.querySelector('main'));
+  }
+
+  const clamp01 = (value) => Math.min(1, Math.max(0, value));
+  const easeOut = (t) => 1 - (1 - t) * (1 - t);
+
+  /* ---------- The gift thief ---------- */
+
+  // Seconds relative to the moment the gift leaves the sleigh.
+  const THIEF = {
+    enter: -4.2,    // runs in from the right
+    stop: -1.9,     // waits under Santa's path
+    cast: -0.9,     // throws the line up
+    caught: 1.1,    // gift lands in his arms
+    escape: 1.6,    // turns round and runs
+    gone: 3.9
+  };
+
+  // Plays the theft in step with the sleigh's flight. theftMs is the point in
+  // the flight when the sack is above theftX.
+  function stealGift(flight, sleigh, theftMs, theftX) {
+    const stage = document.createElement('div');
+    stage.className = 'xmas-stage';
+    stage.setAttribute('aria-hidden', 'true');
+    stage.innerHTML = `<svg class="xmas-line" width="100%" height="100%"><path fill="none"/>
+      <g class="xmas-falling-gift">${GIFT_MARKUP}</g></svg>`;
+    const dwarf = createDwarf();
+    stage.appendChild(dwarf);
+    document.body.appendChild(stage);
+
+    const line = stage.querySelector('.xmas-line path');
+    const fallingGift = stage.querySelector('.xmas-falling-gift');
+    const sleighGift = sleigh.querySelector('.xmas-sleigh-gift');
+    const legs = dwarf.querySelectorAll('.xmas-dwarf-leg');
+    let hookedAt = null;
+
+    function giftOnSleigh() {
+      const rect = sleighGift.getBoundingClientRect();
+      const top = (header ? header.offsetHeight : 0) + 20;
+      return {
+        x: rect.left + rect.width / 2,
+        // Keep it on screen if the page was scrolled during the flight.
+        y: Math.min(window.innerHeight * 0.6, Math.max(top, rect.top + rect.height / 2))
+      };
+    }
+
+    function frame() {
+      if (!stage.isConnected) return;
+      const time = ((flight.currentTime || 0) - theftMs) / 1000;
+      const scale = dwarf.offsetWidth / DWARF_BOX.width;
+      const floor = window.innerHeight - DWARF_BOX.height * scale;
+      const escaping = time >= THIEF.escape;
+      const offscreen = window.innerWidth + dwarf.offsetWidth * 0.3;
+      // Facing left, the rod tip is mirrored; line it up with the theft point.
+      const post = theftX - (DWARF_BOX.width - ROD_TIP.x) * scale;
+
+      let x = post;
+      let running = false;
+      if (time < THIEF.stop) {
+        x = offscreen + (post - offscreen) * clamp01((time - THIEF.enter) / (THIEF.stop - THIEF.enter));
+        running = true;
+      } else if (escaping) {
+        x = post + (offscreen - post) * clamp01((time - THIEF.escape) / (THIEF.gone - THIEF.escape));
+        running = true;
+      }
+
+      const stride = running ? Math.sin(time * 17) : 0;
+      const hop = running
+        ? Math.abs(Math.cos(time * 17)) * 7
+        : Math.sin(clamp01((time - THIEF.caught) / 0.4) * Math.PI) * 18;
+      dwarf.style.transform =
+        `translate(${x}px, ${floor - hop * scale}px) scaleX(${escaping ? 1 : -1})`;
+      legs[0].style.transform = `rotate(${stride * 32}deg)`;
+      legs[1].style.transform = `rotate(${-stride * 32}deg)`;
+      dwarf.classList.toggle('has-gift', time >= THIEF.caught);
+      stage.style.visibility = time >= THIEF.enter && time < THIEF.gone ? 'visible' : 'hidden';
+
+      // The fishing line and the gift on its way down.
+      const tip = { x: post + (DWARF_BOX.width - ROD_TIP.x) * scale, y: floor + ROD_TIP.y * scale };
+      const arms = {
+        x: post + (DWARF_BOX.width - HELD_GIFT.x) * scale,
+        y: floor + HELD_GIFT.y * scale
+      };
+      let hook = null;
+      if (time >= THIEF.cast && time < 0) {
+        const target = giftOnSleigh();
+        const reach = easeOut(clamp01((time - THIEF.cast) / (0 - THIEF.cast)));
+        hook = { x: tip.x + (target.x - tip.x) * reach, y: tip.y + (target.y - tip.y) * reach };
+      } else if (time >= 0 && time < THIEF.caught) {
+        if (!hookedAt) hookedAt = giftOnSleigh();
+        const fall = clamp01(time / THIEF.caught);
+        hook = {
+          x: hookedAt.x + (arms.x - hookedAt.x) * fall,
+          y: hookedAt.y + (arms.y - hookedAt.y) * fall * fall
+        };
+        const giftScale = 0.55 * scale + 0.45 * scale * fall;
+        fallingGift.setAttribute('transform',
+          `translate(${hook.x} ${hook.y}) rotate(${Math.sin(time * 9) * 14 * (1 - fall)}) scale(${giftScale})`);
+      }
+      sleighGift.style.visibility = time >= 0 ? 'hidden' : '';
+      fallingGift.style.display = time >= 0 && time < THIEF.caught ? '' : 'none';
+      line.setAttribute('d', hook ? `M${tip.x} ${tip.y}L${hook.x} ${hook.y}` : '');
+
+      requestAnimationFrame(frame);
+    }
+    frame();
+
+    return function cleanUp() {
+      stage.remove();
+      sleighGift.style.visibility = '';
+    };
   }
 
   function initSanta() {
@@ -127,7 +293,14 @@
         { transform: `translate(${at(0.7)}px, 30px) rotate(1deg)` },
         { transform: `translate(${at(1)}px, -20px) rotate(-4deg)` }
       ], { duration: FLIGHT_MS, fill: 'both' });
+
+      // The sack sits about 9% along the sleigh; the thief waits mid-screen.
+      const theftX = sky.clientWidth * 0.54;
+      const progress = (theftX - sleigh.offsetWidth * 0.09 - start) / (end - start);
+      const endTheft = stealGift(flight, sleigh, FLIGHT_MS * progress * (2 / 3) / 0.7, theftX);
+
       flight.onfinish = () => {
+        endTheft();
         flight.cancel();
         land();
         setTimeout(fly, FLIGHT_GAP_MS);
@@ -136,8 +309,13 @@
 
     if (!sleigh.animate) return;
     if (reducedMotion.matches) {
-      // No flight: park the sleigh in the opening section.
-      if (place()) sleigh.style.transform = `translateX(${sky.clientWidth - sleigh.offsetWidth - 100}px)`;
+      // No flight: park the sleigh in the opening section, with the thief below.
+      if (!place()) return;
+      sleigh.style.transform = `translateX(${sky.clientWidth - sleigh.offsetWidth - 100}px)`;
+      sleigh.querySelector('.xmas-sleigh-gift').style.visibility = 'hidden';
+      const dwarf = createDwarf();
+      dwarf.classList.add('has-gift', 'is-parked');
+      sky.appendChild(dwarf);
       return;
     }
     setTimeout(fly, FIRST_FLIGHT_MS);

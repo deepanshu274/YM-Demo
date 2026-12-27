@@ -1,7 +1,7 @@
 /* ==========================================================================
    YoungMark Global Advisory - Christmas Decorations
-   Styles for the sleigh that js/christmas.js creates. It is decorative and
-   never intercepts clicks.
+   Styles for the sleigh and the gift thief that js/christmas.js creates. They
+   are decorative and never intercept clicks.
    ========================================================================== */
 
 /* Santa's sleigh: sits above a section's background and below its content */
@@ -41,6 +41,66 @@
   to { transform: translateY(4px); }
 }
 
+/* The dwarf who steals a gift: runs along the bottom of the screen */
+.xmas-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 945;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xmas-line {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+}
+
+.xmas-line > path {
+  stroke: #6B5442;
+  stroke-width: 1.5;
+}
+
+[data-theme="dark"] .xmas-line > path {
+  stroke: #E6DCC8;
+}
+
+.xmas-dwarf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(76px, 8.5vw, 116px);
+}
+
+.xmas-dwarf svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.xmas-dwarf-leg {
+  transform-box: fill-box;
+  transform-origin: 40% 0;
+}
+
+.xmas-dwarf-stowed,
+.xmas-dwarf-holding,
+.xmas-dwarf.has-gift .xmas-dwarf-fishing {
+  display: none;
+}
+
+.xmas-dwarf.has-gift .xmas-dwarf-stowed,
+.xmas-dwarf.has-gift .xmas-dwarf-holding {
+  display: inline;
+}
+
+.xmas-dwarf.is-parked {
+  top: auto;
+  bottom: 0;
+  left: auto;
+  right: 6%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .xmas-reindeer {
     animation: none;
@@ -49,6 +109,7 @@
 
 @media print {
   .xmas-sky,
+  .xmas-stage,
   .snow-canvas {
     display: none;
   }
