@@ -1,7 +1,7 @@
 /* ==========================================================================
    YoungMark Global Advisory - Christmas Decorations
    Styles for the sleigh and the gift thief that js/christmas.js creates. They
-   are decorative and never intercept clicks.
+   never block the page: js/christmas.js listens for clicks beside its controls.
    ========================================================================== */
 
 /* Santa's sleigh: sits above a section's background and below its content */
@@ -48,6 +48,7 @@
   z-index: 945;
   overflow: hidden;
   pointer-events: none;
+  transition: opacity 0.3s ease;
 }
 
 .xmas-stage svg {
@@ -79,6 +80,36 @@
   stroke: #9DB4BF;
   stroke-width: 3;
   stroke-linecap: round;
+}
+
+.xmas-bubble {
+  fill: #FFFFFF;
+  stroke: #31572C;
+  stroke-width: 2;
+}
+
+.xmas-speech,
+.xmas-word {
+  font-family: 'Outfit', sans-serif;
+  text-anchor: middle;
+}
+
+.xmas-speech {
+  font-size: 16px;
+  font-weight: 600;
+  fill: #132A13;
+}
+
+.xmas-word {
+  font-size: 21px;
+  font-weight: 800;
+  fill: #8E1F1A;
+}
+
+/* Over something that can be hit with a snowball */
+.xmas-aiming,
+.xmas-aiming body {
+  cursor: pointer;
 }
 
 .xmas-eyes-dizzy,
