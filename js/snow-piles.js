@@ -42,7 +42,7 @@
     parent.appendChild(canvas);
     return { canvas, ctx: canvas.getContext('2d'), top: 0, width: 0, height: 0, changed: true };
   }
-  const page = createLayer(document.body, 940); // below Santa's fight (945)
+  const page = createLayer(document.body, 940); // below the falling snow (950)
   const bar = header && createLayer(header, 5);
   if (!page.ctx) return;
 
@@ -52,7 +52,7 @@
   /* ---------- Finding shapes ---------- */
 
   function isShape(element) {
-    if (element.closest('.xmas-sky, .snow-canvas') || (element.closest('svg') && element.tagName !== 'svg')) return false;
+    if (element.closest('.snow-canvas') || (element.closest('svg') && element.tagName !== 'svg')) return false;
     const width = element.offsetWidth || element.clientWidth;
     const height = element.offsetHeight || element.clientHeight;
     if (width < 24 || height < 24 || width > window.innerWidth * 0.97) return false;

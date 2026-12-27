@@ -6059,3 +6059,10 @@ main,
     height: 36px;
   }
 }
+
+/* Falling and settled snow stays off printed pages */
+@media print {
+  .snow-canvas {
+    display: none;
+  }
+}
