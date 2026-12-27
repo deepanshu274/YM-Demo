@@ -1,18 +1,14 @@
 /**
  * YoungMark Global Advisory - Christmas Decorations
  *
- * 1. String lights under the navbar
- * 2. Santa's sleigh and reindeer flying behind the page content
- * 3. Spiral confetti ribbons down both sides
+ * Santa's sleigh and reindeer flying behind the page content.
  *
- * Styles are in css/christmas.css. To remove the decorations, delete the
+ * Styles are in css/christmas.css. To remove the effect, delete the
  * christmas.css and christmas.js tags from the pages.
  */
 (function () {
   const RED = '#C8322B';
   const GOLD = '#E0A526';
-  const GREEN = '#3F8F46';
-  const ICE = '#6FB1CF';
 
   const FLIGHT_MS = 15000;       // time Santa takes to cross the screen
   const FIRST_FLIGHT_MS = 1500;  // wait before the first flight
@@ -21,56 +17,6 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const header = document.querySelector('.site-header');
 
-  /* ---------- 1. String lights ---------- */
-  function initLights() {
-    if (!header) return;
-    const lights = document.createElement('div');
-    lights.className = 'xmas-lights';
-    lights.setAttribute('aria-hidden', 'true');
-    header.appendChild(lights);
-
-    const colors = [RED, GOLD, GREEN, ICE];
-    const sag = 15;
-    let drawnWidth = 0;
-
-    function draw() {
-      const width = header.clientWidth;
-      if (width === drawnWidth) return;
-      drawnWidth = width;
-
-      const swags = Math.max(2, Math.round(width / 190));
-      const span = width / swags;
-      const perSwag = 5;
-      let wire = 'M0 0';
-      let bulbs = '';
-
-      for (let s = 0; s < swags; s++) {
-        wire += ` Q${(s + 0.5) * span} ${sag * 2} ${(s + 1) * span} 0`;
-        for (let b = 0; b < perSwag; b++) {
-          const t = (b + 0.5) / perSwag;
-          const x = (s + t) * span;
-          const y = 4 * sag * t * (1 - t);
-          const tilt = (0.5 - t) * 24;
-          const index = s * perSwag + b;
-          const color = colors[index % colors.length];
-          const delay = -((index * 0.8) % 3.2);
-          bulbs += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt.toFixed(1)})">
-            <circle class="xmas-bulb-lit" style="animation-delay:${delay}s" cy="11" r="13" fill="${color}" fill-opacity="0.22"/>
-            <path d="M0 4C5 7 5.5 12 0 19C-5.5 12 -5 7 0 4Z" fill="${color}"/>
-            <path class="xmas-bulb-lit" style="animation-delay:${delay}s" d="M-1.6 8C-2.8 10 -2.4 12 -1 14" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-            <rect x="-2.6" y="-1" width="5.2" height="5.6" rx="1.2" fill="#24462A"/>
-          </g>`;
-        }
-      }
-      lights.innerHTML = `<svg width="${width}" height="46" viewBox="0 0 ${width} 46">
-        <path d="${wire}" fill="none" stroke="#24462A" stroke-width="1.8"/>${bulbs}</svg>`;
-    }
-
-    draw();
-    window.addEventListener('resize', draw, { passive: true });
-  }
-
-  /* ---------- 2. Santa's sleigh ---------- */
   function reindeerMarkup(x, y, isLeader, delay) {
     return `<g transform="translate(${x} ${y})"><g class="xmas-reindeer" style="animation-delay:${delay}s">
       <g fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -197,164 +143,5 @@
     setTimeout(fly, FIRST_FLIGHT_MS);
   }
 
-  /* ---------- 3. Spiral confetti ---------- */
-  function initConfetti() {
-    const palette = [
-      { front: '#D8433B', back: '#8E1F1A' },
-      { front: '#EDB93F', back: '#A87614' },
-      { front: '#4F9F56', back: '#24562B' }
-    ];
-    const strips = ['left', 'right'].map((side) => {
-      const canvas = document.createElement('canvas');
-      canvas.className = `xmas-confetti xmas-confetti-${side}`;
-      canvas.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(canvas);
-      return { side, canvas, ctx: canvas.getContext('2d'), ribbons: [], pieces: [] };
-    });
-    let width = 0;
-    let height = 0;
-    let frameId = 0;
-    let lastTime = 0;
-    let clock = 0;
-
-    // A curled ribbon: a flat band wound round a vertical axis. The far half of
-    // each turn is drawn first in the darker shade, then the near half over it.
-    function drawSpiral(ctx, r, time) {
-      const step = 2;
-      const k = (Math.PI * 2) / r.pitch;
-      [false, true].forEach((front) => {
-        ctx.fillStyle = front ? r.color.front : r.color.back;
-        ctx.beginPath();
-        for (let y = 0; y < r.length; y += step) {
-          const a = y * k - time * r.turn;
-          if (Math.cos(a + (step * k) / 2) > 0 !== front) continue;
-          const point = (py) => {
-            const drift = Math.sin(time * 0.7 + r.phase + py * 0.006) * r.sway * (py / r.length);
-            const taper = Math.min(1, (r.length - py) / (r.length * 0.25) + 0.25);
-            return r.x + drift + Math.sin(py * k - time * r.turn) * r.radius * taper;
-          };
-          const x1 = point(y);
-          const x2 = point(y + step);
-          ctx.moveTo(x1, y);
-          ctx.lineTo(x2, y + step + 0.4);
-          ctx.lineTo(x2, y + step + r.band);
-          ctx.lineTo(x1, y + r.band);
-        }
-        ctx.fill();
-      });
-    }
-
-    function createPiece(index) {
-      const color = palette[index % palette.length];
-      return {
-        x: Math.random() * width,
-        y: Math.random() * height,
-        fall: 24 + Math.random() * 26,
-        angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 1.6,
-        curl: {
-          x: 0, length: 20, pitch: 9, band: 3.5, radius: 4, sway: 0,
-          turn: 1.5, phase: Math.random() * 6, color
-        }
-      };
-    }
-
-    function resize() {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      const newWidth = Math.round(Math.min(96, Math.max(26, window.innerWidth * 0.06)));
-      const newHeight = window.innerHeight - (header ? header.offsetHeight : 0);
-      const widthChanged = newWidth !== width;
-      width = newWidth;
-      height = newHeight;
-      const isNarrow = width < 60;
-      // Free margin beside the site's 1240px container (plus its 24px padding).
-      const gutter = Math.max(0, (window.innerWidth - 1240) / 2) + 24;
-
-      strips.forEach((strip) => {
-        strip.canvas.width = width * ratio;
-        strip.canvas.height = height * ratio;
-        strip.canvas.style.width = width + 'px';
-        strip.canvas.style.height = height + 'px';
-        strip.ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-        // Longest ribbon nearest the screen edge; phones get one per side.
-        const layout = isNarrow
-          ? [{ at: 0.3, length: 0.5 }]
-          : [{ at: 0.18, length: 0.78 }, { at: 0.48, length: 0.52 }, { at: 0.78, length: 0.3 }];
-        const isLeft = strip.side === 'left';
-        strip.ribbons = layout.map((item, i) => ({
-          overlapsContent: i > 0 && width * item.at + 12 > gutter,
-          x: width * (isLeft ? item.at : 1 - item.at),
-          length: height * item.length,
-          pitch: isNarrow ? 22 : 32,
-          band: isNarrow ? 8 : 12,
-          radius: isNarrow ? 5 : Math.min(10, width * 0.11),
-          sway: isNarrow ? 3 : 7,
-          turn: 0.9 + i * 0.15,
-          phase: i * 2 + (isLeft ? 0 : 1),
-          color: palette[(i + (isLeft ? 0 : 1)) % palette.length]
-        }));
-        if (widthChanged) {
-          strip.pieces = Array.from({ length: isNarrow ? 4 : 9 }, (_, i) => createPiece(i));
-        }
-      });
-      draw();
-    }
-
-    function draw() {
-      strips.forEach(({ ctx, ribbons, pieces }) => {
-        ctx.clearRect(0, 0, width, height);
-        ribbons.forEach((r) => {
-          // Ribbons that would cover left-aligned text fade out below the hero.
-          ctx.globalAlpha = r.overlapsContent ? 0.9 * Math.max(0, 1 - window.scrollY / 350) : 0.9;
-          if (ctx.globalAlpha > 0) drawSpiral(ctx, r, clock);
-        });
-        ctx.globalAlpha = 0.9;
-        pieces.forEach((p) => {
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.angle);
-          ctx.translate(0, -p.curl.length / 2);
-          drawSpiral(ctx, p.curl, clock);
-          ctx.restore();
-        });
-      });
-    }
-
-    function tick(time) {
-      const seconds = Math.min((time - lastTime) / 1000, 0.05);
-      lastTime = time;
-      clock += seconds;
-      strips.forEach(({ pieces }) => pieces.forEach((p) => {
-        p.y += p.fall * seconds;
-        p.angle += p.spin * seconds;
-        if (p.y > height + 20) {
-          p.y = -20;
-          p.x = Math.random() * width;
-        }
-      }));
-      draw();
-      frameId = requestAnimationFrame(tick);
-    }
-
-    function syncAnimation() {
-      cancelAnimationFrame(frameId);
-      if (document.hidden || reducedMotion.matches) return;
-      lastTime = performance.now();
-      frameId = requestAnimationFrame(tick);
-    }
-
-    resize();
-    syncAnimation();
-    window.addEventListener('resize', resize, { passive: true });
-    window.addEventListener('scroll', () => {
-      if (reducedMotion.matches) draw(); // otherwise tick() redraws every frame
-    }, { passive: true });
-    document.addEventListener('visibilitychange', syncAnimation);
-    if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', syncAnimation);
-  }
-
-  initLights();
   initSanta();
-  initConfetti();
 })();

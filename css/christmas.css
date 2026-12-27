@@ -1,34 +1,10 @@
 /* ==========================================================================
    YoungMark Global Advisory - Christmas Decorations
-   Styles for the elements that js/christmas.js creates. All of them are
-   decorative and never intercept clicks.
+   Styles for the sleigh that js/christmas.js creates. It is decorative and
+   never intercepts clicks.
    ========================================================================== */
 
-/* 1. String lights hanging from the navbar */
-.xmas-lights {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  height: 46px;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.xmas-lights svg {
-  max-width: none;
-}
-
-.xmas-bulb-lit {
-  animation: xmas-twinkle 3.2s ease-in-out infinite;
-}
-
-@keyframes xmas-twinkle {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.15; }
-}
-
-/* 2. Santa's sleigh: sits above a section's background and below its content */
+/* Santa's sleigh: sits above a section's background and below its content */
 .xmas-sky-host {
   position: relative;
   isolation: isolate;
@@ -65,28 +41,14 @@
   to { transform: translateY(4px); }
 }
 
-/* 3. Spiral confetti down both sides */
-.xmas-confetti {
-  position: fixed;
-  bottom: 0;
-  z-index: 940;
-  pointer-events: none;
-}
-
-.xmas-confetti-left { left: 0; }
-.xmas-confetti-right { right: 0; }
-
 @media (prefers-reduced-motion: reduce) {
-  .xmas-bulb-lit,
   .xmas-reindeer {
     animation: none;
   }
 }
 
 @media print {
-  .xmas-lights,
   .xmas-sky,
-  .xmas-confetti,
   .snow-canvas {
     display: none;
   }
