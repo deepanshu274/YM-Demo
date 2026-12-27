@@ -526,35 +526,6 @@ window.showServiceModal = function(title, category, fullDesc, features) {
   openModal(html);
 };
 
-/* Team Member Bio Modal */
-window.showTeamModal = function(name, role, credentials, bio, specialties) {
-  const html = `
-    <div style="text-align: center; margin-bottom: 24px;">
-      <div class="member-avatar-wrap" style="margin: 0 auto 16px; width: 110px; height: 110px;">
-        <div style="width: 100%; height: 100%; border-radius: 9999px; background: linear-gradient(135deg, var(--c-forest-green), var(--c-leaf-green)); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: 800;">
-          ${name.split(' ').map(n => n[0]).join('').slice(0, 2)}
-        </div>
-      </div>
-      <h2 style="font-size: 1.8rem; margin-bottom: 4px;">${name}</h2>
-      <p style="font-size: 0.95rem; font-weight: 700; color: var(--ink-c-forest); margin-bottom: 4px;">${role}</p>
-      ${credentials ? `<p style="font-size: 0.82rem; color: var(--text-muted);">${credentials}</p>` : ''}
-    </div>
-    <div style="margin-bottom: 24px;">
-      <h4 style="font-size: 1.1rem; margin-bottom: 8px;">Executive Profile</h4>
-      <p style="font-size: 1rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px;">${bio}</p>
-      ${specialties && specialties.length ? `
-        <h4 style="font-size: 1.1rem; margin-bottom: 8px;">Areas of Specialization</h4>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-          ${specialties.map(s => `
-            <span style="font-size: 0.82rem; font-weight: 600; padding: 6px 14px; border-radius: 9999px; background: var(--bg-tertiary); border: 1px solid var(--border-subtle); color: var(--text-primary);">${s}</span>
-          `).join('')}
-        </div>
-      ` : ''}
-    </div>
-  `;
-  openModal(html);
-};
-
 /* Job Application Modal */
 window.openJobModal = function(jobTitle, department) {
   const html = `
@@ -884,7 +855,7 @@ function initScrollColorTemperature() {
    ========================================================================== */
 function initTiltAndSpotlightCards() {
   const cards = document.querySelectorAll(
-    '.service-card, .spotlight-card, .platform-eco-card, .team-member-card, .help-card, .info-item-card, .contact-card-box, .tilt-card'
+    '.service-card, .spotlight-card, .platform-eco-card, .help-card, .info-item-card, .contact-card-box, .tilt-card'
   );
 
   cards.forEach(card => {
@@ -954,7 +925,6 @@ function initScrollReveal() {
     '.stats-grid',
     '.services-carousel-track',
     '.platforms-ecosystem-grid',
-    '.team-grid',
     '.faq-accordion',
     '.services-pillars-grid',
     '.services-process-grid',
@@ -1020,7 +990,7 @@ function initScrollReveal() {
 
   // If user swipes horizontally on mobile, ensure off-screen cards are immediately visible
   const horizontalSliders = document.querySelectorAll(
-    '.services-pillars-grid, .services-process-grid, .platforms-ecosystem-grid, .team-grid, .about-mission-grid, .about-values-grid, .careers-culture-grid, .stats-grid, .services-carousel-track'
+    '.services-pillars-grid, .services-process-grid, .platforms-ecosystem-grid, .about-mission-grid, .about-values-grid, .careers-culture-grid, .stats-grid, .services-carousel-track'
   );
   horizontalSliders.forEach(slider => {
     slider.addEventListener('scroll', () => {
