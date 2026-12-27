@@ -41,7 +41,7 @@
   to { transform: translateY(4px); }
 }
 
-/* The dwarf who steals a gift: runs along the bottom of the screen */
+/* The gift fight: a layer along the bottom of the screen */
 .xmas-stage {
   position: fixed;
   inset: 0;
@@ -50,55 +50,57 @@
   pointer-events: none;
 }
 
-.xmas-line {
-  position: absolute;
-  inset: 0;
+.xmas-stage svg {
   max-width: none;
 }
 
-.xmas-line > path {
+.xmas-line {
   stroke: #6B5442;
   stroke-width: 1.5;
 }
 
-[data-theme="dark"] .xmas-line > path {
+[data-theme="dark"] .xmas-line {
   stroke: #E6DCC8;
 }
 
-.xmas-dwarf {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: clamp(76px, 8.5vw, 116px);
+.xmas-cloud,
+.xmas-puff {
+  fill: #FFFFFF;
+  stroke: #9DB4BF;
+  stroke-width: 1.5;
 }
 
-.xmas-dwarf svg {
-  width: 100%;
-  height: auto;
-  overflow: visible;
+.xmas-cloud-core {
+  fill: #FFFFFF;
 }
 
-.xmas-dwarf-leg {
-  transform-box: fill-box;
-  transform-origin: 40% 0;
+.xmas-swirl {
+  fill: none;
+  stroke: #9DB4BF;
+  stroke-width: 3;
+  stroke-linecap: round;
 }
 
-.xmas-dwarf-stowed,
-.xmas-dwarf-holding,
-.xmas-dwarf.has-gift .xmas-dwarf-fishing {
+.xmas-eyes-dizzy,
+.is-dizzy .xmas-eyes {
   display: none;
 }
 
-.xmas-dwarf.has-gift .xmas-dwarf-stowed,
-.xmas-dwarf.has-gift .xmas-dwarf-holding {
+.is-dizzy .xmas-eyes-dizzy {
   display: inline;
 }
 
-.xmas-dwarf.is-parked {
-  top: auto;
-  bottom: 0;
-  left: auto;
+.xmas-dwarf-parked {
+  position: absolute;
   right: 6%;
+  bottom: 0;
+  width: clamp(76px, 8.5vw, 116px);
+}
+
+.xmas-dwarf-parked svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
 @media (prefers-reduced-motion: reduce) {
