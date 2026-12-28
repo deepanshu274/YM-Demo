@@ -127,7 +127,7 @@
         let bg = t.bgDark.trim();
         const lower = bg.toLowerCase();
         if (lower.startsWith('#0') || lower.startsWith('#1') || lower.startsWith('#2') || lower.startsWith('#3')) {
-          bg = '#FBF9F4';
+          bg = '#EFE9DB';
         }
         vars['--bg-base'] = bg;
         vars['--bg-primary'] = bg;

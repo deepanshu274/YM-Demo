@@ -28,19 +28,19 @@
   --c-gold-glow: rgba(200, 150, 46, 0.25);
 
   /* Prestigious Warm Ivory & Heritage Linen Canvas - Light Theme */
-  --bg-base: #FBF9F4;
-  --bg-primary: #FBF9F4;
+  --bg-base: #EFE9DB;
+  --bg-primary: #EFE9DB;
   --bg-surface: #F4F0E8;
   --bg-secondary: #F4F0E8;
   --bg-section-glass: rgba(244, 240, 232, 0.85);
   --bg-tertiary: #EDE8DE;
   --bg-card: #FFFFFF;
-  --bg-glass: rgba(251, 249, 244, 0.94);
+  --bg-glass: rgba(244, 239, 227, 0.94);
   --border-glass: rgba(49, 87, 44, 0.12);
 
   --text-primary: #132A13;
   --text-secondary: #3A4E3A;
-  --text-muted: #607260;
+  --text-muted: #526452;
   --text-inverse: #FFFFFF;
 
   --brand-primary: #31572C;
@@ -71,11 +71,11 @@
   --ink-olive: #40523D;
   --ink-meta: #4B634A;
   --ink-label: #556B55;
-  --ink-muted: #607260;
+  --ink-muted: #4C5D4C;
   --ink-accent: #31572C;
   --ink-figure: #2D5A27;
   --ink-positive: #2D6B2A;
-  --ink-leaf: #4F772D;
+  --ink-leaf: #466B28;
   --ink-error: #9B1C1C;
   --ink-c-dark: var(--c-dark-green);
   --ink-c-forest: var(--c-forest-green);
@@ -83,12 +83,12 @@
   --ink-c-lemon: var(--c-lemon-cream);
   --text-gradient: linear-gradient(135deg, #132A13 0%, #31572C 50%, #4F772D 100%);
 
-  --fill-canvas: #FBF9F4;
+  --fill-canvas: #EFE9DB;
   --fill-surface: #FFFFFF;
   --fill-panel: #FAF8F2;
   --fill-step: #FAF9F3;
-  --fill-linen: #F4F0E8;
-  --fill-sand: #F4EFE6;
+  --fill-linen: #E9E2D3;
+  --fill-sand: #E8E1D1;
   --fill-pill: #E8F0E4;
   --fill-track: #E5DFD3;
   --fill-perk: #F4EEDF;
@@ -104,7 +104,7 @@
   --shade-deep: 19, 42, 19;
   --shade-forest: 49, 87, 44;
   --shade-leaf: 79, 119, 45;
-  --veil-ivory: 251, 249, 244;
+  --veil-ivory: 244, 239, 227;
   --veil-white: 255, 255, 255;
   --veil-linen: 244, 240, 232;
   --veil-stone: 237, 232, 222;
@@ -5431,7 +5431,7 @@ main,
   background: radial-gradient(circle closest-side,
       var(--lens-tint, rgba(200, 150, 46, 0.08)) 0%,
       rgba(144, 169, 85, 0.04) 45%,
-      rgba(251, 249, 244, 0) 100%) !important;
+      rgba(239, 233, 219, 0) 100%) !important;
   filter: blur(35px);
   will-change: transform, opacity;
   transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), background 0.8s ease;
