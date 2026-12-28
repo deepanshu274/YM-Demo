@@ -87,10 +87,10 @@ function initNavigation() {
   }
 
   // Highlight active page
-  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  const pageName = (path) => path.split('/').pop().replace(/\.html$/, '') || 'index';
+  const currentPage = pageName(window.location.pathname);
   document.querySelectorAll('.nav-link').forEach(link => {
-    const href = link.getAttribute('href');
-    if (href === currentPath || (currentPath === '' && href === 'index.html')) {
+    if (pageName(link.pathname) === currentPage) {
       link.classList.add('active');
     }
   });
@@ -518,7 +518,7 @@ window.showServiceModal = function(title, category, fullDesc, features) {
         `).join('')}
       </ul>
       <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-        <a href="contact.html?service=${encodeURIComponent(title)}" class="btn-cta" style="padding: 12px 28px; width: 100%; text-align: center;">Request Consultation for ${title}</a>
+        <a href="contact?service=${encodeURIComponent(title)}" class="btn-cta" style="padding: 12px 28px; width: 100%; text-align: center;">Request Consultation for ${title}</a>
       </div>
     </div>
   `;

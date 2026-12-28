@@ -546,7 +546,7 @@
               <p style="color: var(--ink-body); font-size: 0.95rem; line-height: 1.68; font-weight: 450; margin-bottom: 18px;">${job.description}</p>
               ${job.perks ? `<div style="font-size: 0.88rem; font-weight: 600; color: var(--ink-moss); background: var(--fill-perk); border: 1px solid rgba(180, 140, 40, 0.35); padding: 10px 14px; border-radius: 10px; margin-bottom: 22px; line-height: 1.55;">✦ ${job.perks}</div>` : ''}
             </div>
-            <a href="contact.html?role=${encodeURIComponent(job.title)}" class="btn-cta" style="text-align: center; font-size: 0.92rem; font-weight: 700; padding: 12px 20px; width: 100%;">Apply for Role &rarr;</a>
+            <a href="contact?role=${encodeURIComponent(job.title)}" class="btn-cta" style="text-align: center; font-size: 0.92rem; font-weight: 700; padding: 12px 20px; width: 100%;">Apply for Role &rarr;</a>
           </div>
         `
         )

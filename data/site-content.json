@@ -7,23 +7,23 @@
     "logoUrl": "assets/Logo.png",
     "faviconUrl": "assets/Logo.png",
     "headerCtaText": "Schedule Discovery Call",
-    "headerCtaLink": "contact.html",
+    "headerCtaLink": "contact",
     "navLinks": [
       {
         "label": "Services",
-        "url": "services.html"
+        "url": "services"
       },
       {
         "label": "About",
-        "url": "about.html"
+        "url": "about"
       },
       {
         "label": "Careers",
-        "url": "careers.html"
+        "url": "careers"
       },
       {
         "label": "Contact",
-        "url": "contact.html"
+        "url": "contact"
       }
     ]
   },
@@ -55,7 +55,7 @@
     "primaryCtaText": "Explore Practices",
     "primaryCtaLink": "#services",
     "secondaryCtaText": "Book Consultation",
-    "secondaryCtaLink": "contact.html",
+    "secondaryCtaLink": "contact",
     "statBanner": "✦ 99.8% Financial Precision: Guaranteed audit-ready accuracy across all ledger postings."
   },
   "howWeHelp": {
@@ -267,7 +267,7 @@
     "customBoxTitle": "Don't see your specific sector?",
     "customBoxSubtitle": "Our financial advisory frameworks and accounting methodologies are tailored to your company's operational complexities.",
     "customBoxCta": "Request Tailored Advisory Consultation",
-    "customBoxLink": "contact.html",
+    "customBoxLink": "contact",
     "industries": [
       {
         "id": "realestate",
@@ -367,7 +367,7 @@
     "sectionSubtitle": "Our Chartered Accountants and controllers operate fluently across the world's most trusted accounting, ERP, and treasury platforms.",
     "ctaTitle": "Ready to Elevate Your Financial Infrastructure?",
     "ctaButton": "Consult with Our Advisory Team",
-    "ctaLink": "contact.html",
+    "ctaLink": "contact",
     "platforms": [
       {
         "id": "netsuite",
@@ -507,7 +507,7 @@
     "title": "Ready to Elevate Your Financial Architecture?",
     "description": "Schedule an executive discovery session with our senior partners to explore tailored accounting and strategic CFO advisory packages.",
     "buttonText": "Schedule Discovery Call",
-    "buttonLink": "contact.html"
+    "buttonLink": "contact"
   },
   "footer": {
     "brandDescription": "Empowering modern businesses with precision accounting, fractional CFO intelligence, and scalable corporate financial advisory.",
@@ -517,69 +517,69 @@
     "solutionsLinks": [
       {
         "label": "Virtual CFO Advisory",
-        "url": "services.html"
+        "url": "services"
       },
       {
         "label": "Full-Cycle Bookkeeping",
-        "url": "services.html"
+        "url": "services"
       },
       {
         "label": "Executive MIS & Analytics",
-        "url": "services.html"
+        "url": "services"
       },
       {
         "label": "Tax Strategy & Compliance",
-        "url": "services.html"
+        "url": "services"
       },
       {
         "label": "Real Estate Fund Accounting",
-        "url": "services.html"
+        "url": "services"
       },
       {
         "label": "Audit Readiness & Controls",
-        "url": "services.html"
+        "url": "services"
       }
     ],
     "firmTitle": "The Advisory Firm",
     "firmLinks": [
       {
         "label": "About Leadership",
-        "url": "about.html"
+        "url": "about"
       },
       {
         "label": "Core Methodology",
-        "url": "about.html#methodology"
+        "url": "about#methodology"
       },
       {
         "label": "Careers & Culture",
-        "url": "careers.html"
+        "url": "careers"
       },
       {
         "label": "Industry Practice Areas",
-        "url": "services.html#industries"
+        "url": "services#industries"
       },
       {
         "label": "Client Testimonials",
-        "url": "about.html#testimonials"
+        "url": "about#testimonials"
       },
       {
         "label": "Schedule Consultation",
-        "url": "contact.html"
+        "url": "contact"
       }
     ],
     "legalTitle": "Governance & Legal",
     "legalLinks": [
       {
         "label": "Terms of Engagement",
-        "url": "terms-of-service.html"
+        "url": "terms-of-service"
       },
       {
         "label": "Privacy & Data Policy",
-        "url": "privacy-policy.html"
+        "url": "privacy-policy"
       },
       {
         "label": "Cookie Disclosures",
-        "url": "cookies.html"
+        "url": "cookies"
       }
     ],
     "watermark": "YoungMark",
