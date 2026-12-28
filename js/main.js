@@ -776,25 +776,25 @@ function initScrollColorTemperature() {
   const lightStages = [
     {
       stop: 0.0,
-      bg: '#FBF9F4', // Fresh Morning Alabaster (Hero)
+      bg: '#EFE9DB', // Soft Morning Linen (Hero)
       glow: 'rgba(79, 119, 45, 0.08)', // Morning Sage Mint Aura
       lens: 'rgba(79, 119, 45, 0.12)'
     },
     {
       stop: 0.28,
-      bg: '#F5EFE0', // Warm Champagne & Golden Honey Linen (How We Help & Services)
+      bg: '#EAE2CF', // Warm Champagne & Golden Honey Linen (How We Help & Services)
       glow: 'rgba(200, 150, 46, 0.12)', // Radiant Liquid Gold
       lens: 'rgba(200, 150, 46, 0.15)'
     },
     {
       stop: 0.62,
-      bg: '#EDE8DC', // Refined Heritage Sandstone (Industries & Platforms)
+      bg: '#E4DDCB', // Refined Heritage Sandstone (Industries & Platforms)
       glow: 'rgba(144, 169, 85, 0.10)', // Olive Stone Aura
       lens: 'rgba(144, 169, 85, 0.12)'
     },
     {
       stop: 1.0,
-      bg: '#E5DFD1', // Fiduciary Emerald Linen (Governance & Footer)
+      bg: '#DDD5C3', // Fiduciary Emerald Linen (Governance & Footer)
       glow: 'rgba(49, 87, 44, 0.09)', // Deep Forest Fiduciary Aura
       lens: 'rgba(49, 87, 44, 0.11)'
     }
