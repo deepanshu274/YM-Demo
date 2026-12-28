@@ -618,20 +618,11 @@ function initContactForms() {
 
   // Auto-select practice from URL query (?service=...)
   try {
-    const params = new URLSearchParams(window.location.search);
-    const serviceParam = params.get('service');
-    if (serviceParam) {
-      const select = document.getElementById('practice-focus');
-      if (select) {
-        for (let i = 0; i < select.options.length; i++) {
-          if (select.options[i].value.toLowerCase().includes(serviceParam.toLowerCase()) ||
-              serviceParam.toLowerCase().includes(select.options[i].value.toLowerCase())) {
-            select.selectedIndex = i;
-            break;
-          }
-        }
-      }
-    }
+    // Each option's data-keyword is the word that identifies it in a service name
+    const service = (new URLSearchParams(window.location.search).get('service') || '').toLowerCase();
+    const options = Array.from(document.querySelectorAll('#practice-focus option[data-keyword]'));
+    const match = options.find((option) => service.includes(option.dataset.keyword));
+    if (match) match.selected = true;
   } catch (err) {
     /* ignore search param errors */
   }
