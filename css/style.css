@@ -130,19 +130,19 @@
   --c-gold-border: rgba(217, 174, 82, 0.32);
   --c-gold-glow: rgba(217, 174, 82, 0.18);
 
-  --bg-base: #0F1710;
-  --bg-primary: #0F1710;
-  --bg-surface: #162018;
-  --bg-secondary: #162018;
-  --bg-section-glass: rgba(22, 32, 24, 0.85);
-  --bg-tertiary: #243226;
-  --bg-card: #1A261C;
-  --bg-glass: rgba(15, 23, 16, 0.94);
+  --bg-base: #1C2A1F;
+  --bg-primary: #1C2A1F;
+  --bg-surface: #233327;
+  --bg-secondary: #233327;
+  --bg-section-glass: rgba(35, 51, 39, 0.85);
+  --bg-tertiary: #34483A;
+  --bg-card: #28392C;
+  --bg-glass: rgba(28, 42, 31, 0.94);
   --border-glass: rgba(173, 200, 143, 0.16);
 
   --text-primary: #EFF3E9;
   --text-secondary: #C5D1BF;
-  --text-muted: #9FAF9A;
+  --text-muted: #AEBCA9;
   --text-inverse: #132A13;
 
   --brand-soft: rgba(150, 188, 100, 0.12);
@@ -163,8 +163,8 @@
   --ink-soft: #C5D1BF;
   --ink-olive: #C5D1BF;
   --ink-meta: #AEBDA8;
-  --ink-label: #A9B8A3;
-  --ink-muted: #9FAF9A;
+  --ink-label: #B3C1AE;
+  --ink-muted: #AEBCA9;
   --ink-accent: #B5D48A;
   --ink-figure: #B5D48A;
   --ink-positive: #A6D88F;
@@ -176,15 +176,15 @@
   --ink-c-lemon: #B5D48A;
   --text-gradient: linear-gradient(135deg, #E4EFCF 0%, #B5D48A 50%, #90B45C 100%);
 
-  --fill-canvas: #0F1710;
-  --fill-surface: #1A261C;
-  --fill-panel: #131D15;
-  --fill-step: #202E22;
-  --fill-linen: #0B110C;
-  --fill-sand: #131D15;
-  --fill-pill: #2A3D29;
-  --fill-track: #2E3D2F;
-  --fill-perk: #2C2A1A;
+  --fill-canvas: #1C2A1F;
+  --fill-surface: #28392C;
+  --fill-panel: #213025;
+  --fill-step: #304435;
+  --fill-linen: #16221A;
+  --fill-sand: #213025;
+  --fill-pill: #3A5239;
+  --fill-track: #3F5342;
+  --fill-perk: #3B3824;
 
   --tint-deep: 173, 200, 143;
   --tint-forest: 150, 188, 100;
@@ -197,10 +197,10 @@
   --shade-deep: 0, 0, 0;
   --shade-forest: 0, 0, 0;
   --shade-leaf: 0, 0, 0;
-  --veil-ivory: 15, 23, 16;
-  --veil-white: 26, 38, 28;
-  --veil-linen: 32, 46, 34;
-  --veil-stone: 36, 50, 38;
+  --veil-ivory: 28, 42, 31;
+  --veil-white: 40, 57, 44;
+  --veil-linen: 48, 68, 53;
+  --veil-stone: 52, 72, 58;
 }
 
 /* Base Resets */

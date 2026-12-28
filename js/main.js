@@ -802,10 +802,10 @@ function initScrollColorTemperature() {
 
   // The same arc at night: subtle steps of deep forest green
   const darkStages = [
-    { bg: '#0F1710', glow: 'rgba(144, 169, 85, 0.07)', lens: 'rgba(163, 196, 111, 0.09)' },
-    { bg: '#121B13', glow: 'rgba(217, 174, 82, 0.06)', lens: 'rgba(217, 174, 82, 0.08)' },
-    { bg: '#111A15', glow: 'rgba(144, 169, 85, 0.07)', lens: 'rgba(144, 169, 85, 0.09)' },
-    { bg: '#0D150E', glow: 'rgba(79, 119, 45, 0.09)', lens: 'rgba(163, 196, 111, 0.08)' }
+    { bg: '#1C2A1F', glow: 'rgba(144, 169, 85, 0.07)', lens: 'rgba(163, 196, 111, 0.09)' },
+    { bg: '#1F2D21', glow: 'rgba(217, 174, 82, 0.06)', lens: 'rgba(217, 174, 82, 0.08)' },
+    { bg: '#1E2D24', glow: 'rgba(144, 169, 85, 0.07)', lens: 'rgba(144, 169, 85, 0.09)' },
+    { bg: '#1A271C', glow: 'rgba(79, 119, 45, 0.09)', lens: 'rgba(163, 196, 111, 0.08)' }
   ];
 
   let ticking = false;
